@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Group LLC — Capability Statement</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --accent: #2563eb;
+      --slate: #475569;
+      --border: #cbd5e1;
+      --bg-soft: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      line-height: 1.4;
+      padding: 20px;
+    }
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .toolbar-actions { display: flex; gap: 8px; }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; }
+
+    .page {
+      width: 8.5in;
+      min-height: 10.9in;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.18);
+      padding: 0.48in 0.52in;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    [contenteditable="true"]:hover {
+      outline: 1px dashed #93c5fd;
+      background: #f8fafc;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px solid #2563eb;
+      background: #eff6ff;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 12px;
+    }
+    .logo-slot {
+      display: inline-block;
+      border: 1.5px dashed #94a3b8;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .company-title { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .tagline { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .doc-badge {
+      text-align: right;
+    }
+    .doc-badge h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .doc-badge p { font-size: 11px; color: var(--slate); margin-top: 2px; }
+
+    .summary-banner {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .section { margin-bottom: 14px; }
+    .section:last-child { margin-bottom: 0; }
+    .section h2 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    ul { padding-left: 16px; font-size: 12px; }
+    li { margin-bottom: 5px; }
+    li strong { color: var(--navy); }
+
+    .info-box {
+      background: var(--navy);
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      margin-bottom: 14px;
+    }
+    .info-box h2 {
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: #94a3b8; font-weight: 600; }
+
+    .naics-list { font-size: 11.5px; }
+    .naics-list div { margin-bottom: 4px; }
+    .naics-code { font-weight: 700; color: var(--accent); margin-right: 4px; }
+
+    .footer {
+      border-top: 2px solid var(--navy);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    @media screen and (max-width: 860px) {
+      body { padding: 10px; }
+      .toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .toolbar-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .page { width: 100%; min-height: auto; padding: 20px 16px; }
+      .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .header img { height: 42px !important; max-width: 100%; }
+      .doc-badge { text-align: left; }
+      .grid-main { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; gap: 6px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .page { box-shadow: none; width: 100%; min-height: auto; padding: 0.35in 0.42in; }
+      [contenteditable="true"]:hover, [contenteditable="true"]:focus { outline: none; background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>💡 Click any text below to edit directly, then click <strong>Print / Save as PDF</strong> for a clean 1-page vendor sheet.</span>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn btn-ghost">← PanelShop OS</a>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <div>
+        <img src="assets/logo-full.svg" alt="Celestial Group LLC" style="height:56px;display:block;margin-bottom:4px;" />
+        <div class="tagline" contenteditable="true">Custom Industrial Control Panels • Aerospace GSE • PLC Automation</div>
+      </div>
+      <div class="doc-badge">
+        <h1>Capability Statement</h1>
+        <p contenteditable="true">Aerospace, Test Stand &amp; Industrial Controls</p>
+      </div>
+    </header>
+
+    <div class="summary-banner" contenteditable="true">
+      <strong>Company Overview:</strong> We design, fabricate, wire, and test custom industrial electrical control panels and ground support equipment (GSE) assemblies for aerospace, test-stand, and high-reliability manufacturing environments. We support both rapid <strong>build-to-print</strong> manufacturing and <strong>full-service</strong> electrical design and PLC integration with full component traceability and 100% Factory Acceptance Testing (FAT).
+    </div>
+
+    <div class="grid-main">
+      <!-- Left Column -->
+      <div>
+        <div class="section">
+          <h2>Core Competencies</h2>
+          <ul contenteditable="true">
+            <li><strong>Build-to-Print Control Panels:</strong> Precision panel fabrication, DIN-rail layout, point-to-point wiring, and labeling directly from customer schematics and BOMs.</li>
+            <li><strong>Full-Service Controls &amp; PLC Integration:</strong> Electrical schematic design, BOM engineering, PLC/HMI programming (Rockwell/Allen-Bradley, Siemens, Beckhoff), and I/O checkout.</li>
+            <li><strong>Harsh-Environment &amp; Aerospace GSE Panels:</strong> NEMA 4X stainless steel, outdoor pad/coastal corrosion-resistant enclosures, and test-stand valve/sensor control cabinets.</li>
+            <li><strong>Sub-Assemblies &amp; Wire Harnesses:</strong> Custom backpanels, junction boxes, operator stations, and labeled point-to-point cable/harness assemblies.</li>
+            <li><strong>100% Factory Acceptance Testing (FAT):</strong> Continuity/point-to-point verification, ground bonding, torque verification, power-up testing, and complete as-built test reports.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>Key Differentiators</h2>
+          <ul contenteditable="true">
+            <li><strong>Aerospace-Grade Workmanship:</strong> FOD-free assembly practices, ESD-safe component handling, ferruled terminations, torque-striped power connections, and clean NFPA 79 wire routing.</li>
+            <li><strong>Full Traceability &amp; Documentation:</strong> Every shipment includes a Certificate of Conformance (CoC), manufacturer lot/serial traceability log, redlined as-builts, and signed FAT report.</li>
+            <li><strong>Agile &amp; Responsive Turnaround:</strong> Lean shop structure built for rapid prototype builds, test-stand iterations, and low-to-medium volume production runs.</li>
+            <li><strong>Standards-Driven Build Process:</strong> Engineered and built to UL 508A, NFPA 79, and NEC (NFPA 70) guidelines; third-party NRTL field evaluation supported while UL 508A shop listing is completed.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>Target Industries &amp; Applications</h2>
+          <ul contenteditable="true">
+            <li><strong>Aerospace &amp; Launch Operations:</strong> Ground Support Equipment (GSE), propellant/cryo valve skids, test stands, and facility telemetry panels.</li>
+            <li><strong>Industrial Manufacturing:</strong> Automated machinery, pump/filtration skids, conveyor controls, VFD motor control cabinets, and safety interlock systems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="info-box">
+          <h2>Company &amp; Vendor Data</h2>
+          <div class="info-row"><span>Contact</span><span contenteditable="true">[Your Name, Principal]</span></div>
+          <div class="info-row"><span>Phone</span><span contenteditable="true">[(000) 555-0100]</span></div>
+          <div class="info-row"><span>Email</span><span contenteditable="true">quotes@celestialgroupllc.com</span></div>
+          <div class="info-row"><span>Website</span><span contenteditable="true">www.celestialgroupllc.com</span></div>
+          <div class="info-row"><span>Location</span><span contenteditable="true">[City, State]</span></div>
+          <div class="info-row"><span>UEI / CAGE</span><span contenteditable="true">[UEI] / [CAGE]</span></div>
+          <div class="info-row"><span>Business Type</span><span contenteditable="true">Small Business / US-Owned</span></div>
+          <div class="info-row"><span>Standards</span><span contenteditable="true">UL 508A (In Progress) / NFPA 79</span></div>
+        </div>
+
+        <div class="section">
+          <h2>NAICS Codes</h2>
+          <div class="naics-list" contenteditable="true">
+            <div><span class="naics-code">335314</span> Relay &amp; Industrial Control Manufacturing</div>
+            <div><span class="naics-code">335313</span> Switchgear &amp; Switchboard Apparatus</div>
+            <div><span class="naics-code">334513</span> Industrial Process Control Instruments</div>
+            <div><span class="naics-code">541330</span> Engineering Services (Controls/Electrical)</div>
+            <div><span class="naics-code">335931</span> Current-Carrying Wiring Device Mfg.</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Technical Capabilities</h2>
+          <ul contenteditable="true">
+            <li><strong>Enclosures:</strong> NEMA 1, 12, 4, 4X (304/316 SS, Painted Steel, Fiberglass)</li>
+            <li><strong>Voltages:</strong> 24VDC, 120/240VAC 1Φ, 480VAC 3Φ</li>
+            <li><strong>CAD &amp; Docs:</strong> AutoCAD Electrical / EPLAN / SkyCAD</li>
+            <li><strong>PLC / HMI:</strong> Allen-Bradley, Siemens, AutomationDirect, Beckhoff</li>
+            <li><strong>Testing:</strong> Point-to-Point Continuity, Ground Bond, Torque Check, Power-Up &amp; I/O FAT</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span contenteditable="true">Celestial Group LLC — Custom Industrial Control Panel Manufacturing</span>
+      <span contenteditable="true">Request a Quote: quotes@celestialgroupllc.com</span>
+    </footer>
+  </div>
+</body>
+</html>

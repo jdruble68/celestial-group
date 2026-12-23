@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Group LLC — PanelShop OS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Top Header (shown on phones/tablets) -->
+  <header class="mobile-header no-print">
+    <button class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open menu">☰</button>
+    <div class="mobile-brand">
+      <img src="assets/logo-mark.svg" alt="Celestial Group LLC" style="width:28px;height:28px;" />
+      <span id="mobileShopName">Celestial Group LLC</span>
+    </div>
+  </header>
+  <div class="sidebar-backdrop no-print" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="brand">
+        <img src="assets/logo-mark.svg" alt="Celestial Group LLC" class="brand-icon" style="background:none;" />
+        <div>
+          <div class="brand-name" id="sidebarShopName">Celestial Group LLC</div>
+          <div class="brand-sub">Industrial Controls &amp; UL 508A</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="quotes">
+          <span class="nav-icon">🧮</span> Quotes &amp; BOMs
+        </button>
+        <button class="nav-item" data-view="jobs">
+          <span class="nav-icon">🔧</span> Jobs &amp; Traceability
+        </button>
+        <button class="nav-item" data-view="parts">
+          <span class="nav-icon">📦</span> Parts Library
+        </button>
+        <button class="nav-item" data-view="calculators">
+          <span class="nav-icon">📐</span> Eng. Calculators
+        </button>
+        <button class="nav-item" data-view="compliance">
+          <span class="nav-icon">🛡️</span> UL 508A &amp; Ref
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span> Shop Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ul-mini">
+          <div class="ul-mini-header">
+            <span>UL 508A Readiness</span>
+            <strong id="sidebarUlPct">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebarUlBar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-sm btn-ghost" id="btnExportBackup" title="Download JSON backup">⬇ Backup</button>
+          <button class="btn btn-sm btn-ghost" id="btnImportBackup" title="Restore JSON backup">⬆ Restore</button>
+          <input type="file" id="importBackupInput" accept=".json" style="display:none" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main no-print">
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view active">
+        <header class="page-header">
+          <div>
+            <h1>Shop Dashboard</h1>
+            <p class="subtitle">Production pipeline, quoting margins, and startup readiness</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btnDashNewPart">+ Add Part</button>
+            <button class="btn btn-primary" id="btnDashNewQuote">+ New Quote / BOM</button>
+          </div>
+        </header>
+
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Active Production Pipeline</h2>
+            <span class="badge badge-neutral" id="pipelineCount">0 jobs</span>
+          </div>
+          <div class="pipeline-board" id="pipelineBoard"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Quotes</h2>
+              <button class="btn btn-sm btn-ghost" data-goto="quotes">View all →</button>
+            </div>
+            <div id="dashRecentQuotes"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Next Startup Milestones (UL 508A &amp; Aerospace)</h2>
+              <button class="btn btn-sm btn-ghost" data-goto="compliance">Open checklist →</button>
+            </div>
+            <div id="dashNextMilestones"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUOTES & BOMS VIEW -->
+      <section id="view-quotes" class="view">
+        <header class="page-header">
+          <div>
+            <h1>Quotes &amp; BOM Estimator</h1>
+            <p class="subtitle">Build-to-print and full-service quoting with live margin &amp; labor calculation</p>
+          </div>
+          <div class="header-actions">
+            <select id="quoteKitSelect" style="padding:7px 10px;">
+              <option value="">⚡ 1-Click Starter Kit...</option>
+              <option value="gse">🚀 Aerospace GSE / Valve Panel (NEMA 4X)</option>
+              <option value="plc">⚙️ PLC Automation Panel (NEMA 12)</option>
+              <option value="vfd">🔌 480V 3Φ Motor / VFD Panel</option>
+            </select>
+            <button class="btn btn-primary" id="btnNewQuote">+ Blank Quote</button>
+          </div>
+        </header>
+
+        <div id="quotesListContainer" class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Quote #</th>
+                  <th>Customer / Project</th>
+                  <th>Scope</th>
+                  <th>Status</th>
+                  <th class="num">Total Cost</th>
+                  <th class="num">Sell Price</th>
+                  <th class="num">Margin</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="quotesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quote Editor Drawer / Panel -->
+        <div id="quoteEditorContainer" class="editor-panel" style="display:none;">
+          <div class="editor-topbar">
+            <div class="editor-title-group">
+              <button class="btn btn-sm btn-ghost" id="btnBackToQuotes">← All Quotes</button>
+              <h2 id="qeTitle">Edit Quote</h2>
+              <span class="badge" id="qeStatusBadge">Draft</span>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="btnPrintQuote">🖨️ Print / PDF Quote</button>
+              <button class="btn btn-success" id="btnConvertToJob">🚀 Convert to Active Job</button>
+              <button class="btn btn-primary" id="btnSaveQuote">💾 Save Quote</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Quote &amp; Customer Info</h3>
+              <div class="form-grid">
+                <label>Quote Number
+                  <input type="text" id="qeNumber" />
+                </label>
+                <label>Status
+                  <select id="qeStatus">
+                    <option value="Draft">Draft</option>
+                    <option value="Sent">Sent to Customer</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Lost">Lost</option>
+                  </select>
+                </label>
+                <label>Customer / Company
+                  <input type="text" id="qeCustomer" placeholder="e.g. SpaceX / Acme Automation" />
+                </label>
+                <label>Contact Name &amp; Email
+                  <input type="text" id="qeContact" placeholder="Jane Doe — jane@company.com" />
+                </label>
+                <label class="span-2">Project / Panel Name
+                  <input type="text" id="qeProject" placeholder="e.g. LOX Test Stand Valve Control Panel" />
+                </label>
+                <label>Build Scope
+                  <select id="qeScope">
+                    <option value="Build-to-Print">Build-to-Print</option>
+                    <option value="Full-Service">Full-Service (Design + PLC + Build)</option>
+                    <option value="Sub-Assembly / Harness">Sub-Assembly / Harness</option>
+                  </select>
+                </label>
+                <label>Lead Time (Weeks)
+                  <input type="text" id="qeLeadTime" placeholder="e.g. 4–6 weeks ARO" />
+                </label>
+                <label>Enclosure Rating
+                  <select id="qeNema">
+                    <option value="NEMA 12">NEMA 12 (Indoor Industrial)</option>
+                    <option value="NEMA 4">NEMA 4 (Watertight Steel)</option>
+                    <option value="NEMA 4X">NEMA 4X (Stainless / Corrosion)</option>
+                    <option value="NEMA 7">NEMA 7 (Class I Div 1 Hazardous)</option>
+                    <option value="NEMA 1">NEMA 1 (General Indoor)</option>
+                  </select>
+                </label>
+                <label>Power / Voltage
+                  <input type="text" id="qeVoltage" placeholder="e.g. 120VAC / 24VDC" />
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Labor &amp; Overhead Estimate</h3>
+              <div class="labor-grid">
+                <div class="labor-row">
+                  <span>CAD / Electrical Design (hrs)</span>
+                  <input type="number" step="0.5" min="0" id="qeHrsDesign" class="num-input qe-calc" />
+                  <span class="rate-tag" id="rateDesignTag">@ $110/hr</span>
+                </div>
+                <div class="labor-row">
+                  <span>PLC / HMI Programming (hrs)</span>
+                  <input type="number" step="0.5" min="0" id="qeHrsPlc" class="num-input qe-calc" />
+                  <span class="rate-tag" id="ratePlcTag">@ $125/hr</span>
+                </div>
+                <div class="labor-row">
+                  <span>Enclosure Fab / Cutouts (hrs)</span>
+                  <input type="number" step="0.5" min="0" id="qeHrsFab" class="num-input qe-calc" />
+                  <span class="rate-tag" id="rateFabTag">@ $85/hr</span>
+                </div>
+                <div class="labor-row">
+                  <span>Assembly &amp; Wiring (hrs)</span>
+                  <input type="number" step="0.5" min="0" id="qeHrsWire" class="num-input qe-calc" />
+                  <span class="rate-tag" id="rateWireTag">@ $85/hr</span>
+                </div>
+                <div class="labor-row">
+                  <span>QA / FAT Testing (hrs)</span>
+                  <input type="number" step="0.5" min="0" id="qeHrsQa" class="num-input qe-calc" />
+                  <span class="rate-tag" id="rateQaTag">@ $95/hr</span>
+                </div>
+                <hr class="divider" />
+                <div class="labor-row">
+                  <span>Wire &amp; Consumables (% of BOM)</span>
+                  <input type="number" step="1" min="0" id="qeConsumablesPct" class="num-input qe-calc" />
+                  <span class="rate-tag">%</span>
+                </div>
+                <div class="labor-row">
+                  <span>UL / Field Eval / Shipping ($)</span>
+                  <input type="number" step="10" min="0" id="qeOtherFees" class="num-input qe-calc" />
+                  <span class="rate-tag">flat</span>
+                </div>
+                <div class="labor-row">
+                  <span>Quantity (Panels)</span>
+                  <input type="number" step="1" min="1" id="qeQty" class="num-input qe-calc" />
+                  <span class="rate-tag">units</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card summary-card">
+              <h3>Live Financial Summary</h3>
+              <div class="summary-lines" id="qeFinancialSummary"></div>
+              <label style="margin-top:12px;">Notes / Exclusions (Printed on Quote)
+                <textarea id="qeNotes" rows="4" placeholder="e.g. Customer supplies schematics. UL 508A listing pending or third-party field evaluation optional."></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Bill of Materials (BOM)</h2>
+                <p class="subtitle">Track unit cost, markup, lead time, and UL component status</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-sm btn-secondary" id="btnPickFromLibrary">📦 Pick from Library</button>
+                <button class="btn btn-sm btn-secondary" id="btnImportBomCsv">📄 Import CSV</button>
+                <input type="file" id="importBomCsvInput" accept=".csv" style="display:none" />
+                <button class="btn btn-sm btn-primary" id="btnAddBomRow">+ Add Line</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table bom-table">
+                <thead>
+                  <tr>
+                    <th style="width:130px;">Part #</th>
+                    <th style="width:120px;">Mfr</th>
+                    <th>Description</th>
+                    <th style="width:115px;">UL Status</th>
+                    <th style="width:65px;" class="num">Qty</th>
+                    <th style="width:95px;" class="num">Unit Cost ($)</th>
+                    <th style="width:80px;" class="num">Markup %</th>
+                    <th style="width:95px;" class="num">Line Sell ($)</th>
+                    <th style="width:45px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="qeBomBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOBS & TRACEABILITY VIEW -->
+      <section id="view-jobs" class="view">
+        <header class="page-header">
+          <div>
+            <h1>Jobs, Traceability &amp; FAT</h1>
+            <p class="subtitle">Shop floor tracking, aerospace lot/serial traceability, and Factory Acceptance Testing</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btnNewJob">+ New Blank Job</button>
+          </div>
+        </header>
+
+        <div id="jobsListContainer" class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Job #</th>
+                  <th>Serial #</th>
+                  <th>Customer / Project</th>
+                  <th>PO #</th>
+                  <th>Stage</th>
+                  <th>Due Date</th>
+                  <th>FAT Progress</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Job Detail Workspace -->
+        <div id="jobDetailContainer" class="editor-panel" style="display:none;">
+          <div class="editor-topbar">
+            <div class="editor-title-group">
+              <button class="btn btn-sm btn-ghost" id="btnBackToJobs">← All Jobs</button>
+              <h2 id="jdTitle">Job Detail</h2>
+              <span class="badge" id="jdStageBadge">Design</span>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="btnPrintTraveler">🏷️ Job Traveler</button>
+              <button class="btn btn-secondary" id="btnPrintNameplate">🪪 Panel Nameplate</button>
+              <button class="btn btn-secondary" id="btnPrintFat">📋 FAT Report</button>
+              <button class="btn btn-secondary" id="btnPrintCoc">📜 Cert of Conformance</button>
+              <button class="btn btn-primary" id="btnSaveJob">💾 Save Job</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-jtab="overview">1. Overview &amp; Specs</button>
+            <button class="tab" data-jtab="traceability">2. Parts &amp; Lot Traceability</button>
+            <button class="tab" data-jtab="fat">3. QA / FAT Inspection</button>
+            <button class="tab" data-jtab="wires">4. Wire List &amp; Labels</button>
+          </div>
+
+          <!-- Job Tab 1: Overview -->
+          <div class="jtab-panel active" id="jtab-overview">
+            <div class="card">
+              <div class="form-grid-3">
+                <label>Job Number
+                  <input type="text" id="jdJobNumber" />
+                </label>
+                <label>Panel Serial Number(s)
+                  <input type="text" id="jdSerial" placeholder="e.g. PS-2026-001" />
+                </label>
+                <label>Production Stage
+                  <select id="jdStage">
+                    <option value="RFQ">RFQ</option>
+                    <option value="Design / CAD">Design / CAD</option>
+                    <option value="Parts Ordered">Parts Ordered</option>
+                    <option value="Fab & Wiring">Fab &amp; Wiring</option>
+                    <option value="QA / FAT">QA / FAT</option>
+                    <option value="Shipped">Shipped</option>
+                  </select>
+                </label>
+                <label>Customer
+                  <input type="text" id="jdCustomer" />
+                </label>
+                <label>Customer PO #
+                  <input type="text" id="jdPo" placeholder="PO-12345" />
+                </label>
+                <label>Target Due Date
+                  <input type="date" id="jdDueDate" />
+                </label>
+                <label class="span-2">Project / Panel Description
+                  <input type="text" id="jdProject" />
+                </label>
+                <label>Build Scope
+                  <select id="jdScope">
+                    <option value="Build-to-Print">Build-to-Print</option>
+                    <option value="Full-Service">Full-Service (Design + PLC + Build)</option>
+                    <option value="Sub-Assembly / Harness">Sub-Assembly / Harness</option>
+                  </select>
+                </label>
+                <label>Enclosure Rating
+                  <input type="text" id="jdNema" placeholder="NEMA 4X" />
+                </label>
+                <label>Voltage / Phase / Freq
+                  <input type="text" id="jdVoltage" placeholder="120VAC / 24VDC, 1Ph, 60Hz" />
+                </label>
+                <label>SCCR Rating
+                  <input type="text" id="jdSccr" placeholder="e.g. 5kA RMS Sym @ 120V" />
+                </label>
+                <label>Full Load Amps (FLA)
+                  <input type="text" id="jdFla" placeholder="e.g. 12.5 A (Largest Motor: N/A)" />
+                </label>
+                <label>Drawing / Rev #
+                  <input type="text" id="jdDrawingRev" placeholder="DWG-1042 Rev B" />
+                </label>
+                <label>Lead Technician
+                  <input type="text" id="jdTech" placeholder="Name" />
+                </label>
+                <label>Contract Value ($)
+                  <input type="number" id="jdValue" step="0.01" />
+                </label>
+                <label class="span-3">Shop Floor Notes / Special Requirements (FOD, ESD, ITAR, Customer Specs)
+                  <textarea id="jdNotes" rows="3"></textarea>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Job Tab 2: Traceability -->
+          <div class="jtab-panel" id="jtab-traceability">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Component Procurement &amp; Lot/Serial Traceability</h3>
+                  <p class="subtitle">Record vendor POs and manufacturer lot/serial numbers for aerospace &amp; UL 508A audit trails</p>
+                </div>
+                <button class="btn btn-sm btn-primary" id="btnAddJobPart">+ Add Component</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Part #</th>
+                      <th>Mfr</th>
+                      <th>Description</th>
+                      <th style="width:55px;">Qty</th>
+                      <th style="width:125px;">Status</th>
+                      <th style="width:120px;">Vendor / PO#</th>
+                      <th style="width:150px;">Lot / Serial #</th>
+                      <th style="width:40px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="jdPartsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Job Tab 3: QA / FAT -->
+          <div class="jtab-panel" id="jtab-fat">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Factory Acceptance Test (FAT) &amp; Quality Inspection</h3>
+                  <p class="subtitle">Complete before shipping — prints cleanly as a customer-ready FAT Report</p>
+                </div>
+                <div class="fat-score" id="jdFatScore">0 / 0 Passed</div>
+              </div>
+
+              <div class="form-grid-3" style="margin-bottom:16px;">
+                <label>Inspector Name
+                  <input type="text" id="jdFatInspector" placeholder="Technician / QA Lead" />
+                </label>
+                <label>Test Date
+                  <input type="date" id="jdFatDate" />
+                </label>
+                <label>Hi-Pot / Insulation Test Result
+                  <input type="text" id="jdFatHipot" placeholder="e.g. 1240VAC 60s — PASS (0.2mA)" />
+                </label>
+              </div>
+
+              <div id="jdFatChecklist"></div>
+            </div>
+          </div>
+
+          <!-- Job Tab 4: Wire List & Label Printer Export -->
+          <div class="jtab-panel" id="jtab-wires">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Wire List, NFPA 79 Color Auto-Picker &amp; Label Printer Export</h3>
+                  <p class="subtitle">Export 2-end wire labels directly to Brady / Brother / Phoenix label software, or print a point-to-point check sheet</p>
+                </div>
+                <div class="header-actions">
+                  <button class="btn btn-sm btn-secondary" id="btnPrintWireSheet">🖨️ Point-to-Point Check Sheet</button>
+                  <button class="btn btn-sm btn-secondary" id="btnExportLabelsCsv">🏷️ Export Label CSV (2× Ends)</button>
+                  <button class="btn btn-sm btn-primary" id="btnAddWireRow">+ Add Wire</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table bom-table">
+                  <thead>
+                    <tr>
+                      <th style="width:90px;">Wire #</th>
+                      <th style="width:155px;">Circuit (NFPA 79)</th>
+                      <th style="width:95px;">Color</th>
+                      <th style="width:85px;">AWG</th>
+                      <th>From (Device:Term)</th>
+                      <th>To (Device:Term)</th>
+                      <th style="width:65px;text-align:center;">Ring ✓</th>
+                      <th style="width:40px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="jdWiresBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTS LIBRARY VIEW -->
+      <section id="view-parts" class="view">
+        <header class="page-header">
+          <div>
+            <h1>Parts &amp; Vendor Library</h1>
+            <p class="subtitle">Reusable industrial control components with UL status and pricing</p>
+          </div>
+          <div class="header-actions">
+            <input type="text" id="partsSearch" class="search-input" placeholder="Search part #, mfr, category..." />
+            <button class="btn btn-primary" id="btnAddLibraryPart">+ New Part</button>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Part #</th>
+                  <th>Manufacturer</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>UL Status</th>
+                  <th>Preferred Vendor</th>
+                  <th class="num">Unit Cost</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="partsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGINEERING CALCULATORS VIEW -->
+      <section id="view-calculators" class="view">
+        <header class="page-header">
+          <div>
+            <h1>Engineering Calculators</h1>
+            <p class="subtitle">Enclosure heat load &amp; cooling, UL 508A SCCR weakest-link, and wire sizing estimators</p>
+          </div>
+        </header>
+
+        <div class="grid-2">
+          <!-- Heat Load / Thermal Calculator -->
+          <div class="card">
+            <h3>1. Enclosure Heat Load &amp; Cooling Calculator</h3>
+            <p class="subtitle" style="margin-bottom:12px;">Estimate passive heat dissipation, required fan airflow (CFM), or closed-loop A/C (BTU/hr)</p>
+            <div class="form-grid">
+              <label>Height (in)
+                <input type="number" id="hcH" value="24" min="6" class="hc-input" />
+              </label>
+              <label>Width (in)
+                <input type="number" id="hcW" value="24" min="6" class="hc-input" />
+              </label>
+              <label>Depth (in)
+                <input type="number" id="hcD" value="10" min="4" class="hc-input" />
+              </label>
+              <label>Mounting Style
+                <select id="hcMount" class="hc-input">
+                  <option value="wall">Wall-Mount (5 exposed sides)</option>
+                  <option value="free">Free-Standing (5 sides, floor)</option>
+                  <option value="recessed">Recessed / Enclosed (1 front face)</option>
+                </select>
+              </label>
+              <label>Enclosure Material
+                <select id="hcMat" class="hc-input">
+                  <option value="1.5">Painted Carbon Steel</option>
+                  <option value="1.2">304 / 316 Stainless Steel</option>
+                  <option value="1.0">Fiberglass / Polycarbonate</option>
+                </select>
+              </label>
+              <label>Internal Heat Load (Watts)
+                <input type="number" id="hcWatts" value="180" min="0" class="hc-input" />
+              </label>
+              <label>Max Ambient Temp (°F)
+                <input type="number" id="hcAmb" value="95" class="hc-input" />
+              </label>
+              <label>Max Desired Internal Temp (°F)
+                <input type="number" id="hcMaxInt" value="104" class="hc-input" />
+              </label>
+            </div>
+            <div class="summary-card" style="margin-top:14px;padding:12px;border-radius:8px;border:1px solid var(--border);" id="hcResult"></div>
+          </div>
+
+          <!-- Wire Sizing & OCPD Calculator -->
+          <div class="card">
+            <h3>2. Wire Sizing &amp; OCPD Estimator (75°C Cu)</h3>
+            <p class="subtitle" style="margin-bottom:12px;">Quick reference based on UL 508A Table 28.1 / NEC 310.16 (75°C MTW/THHN Copper)</p>
+            <div class="form-grid">
+              <label>Load Current (Amps)
+                <input type="number" id="wsAmps" value="12" min="0.1" step="0.5" class="ws-input" />
+              </label>
+              <label>Continuous Load (≥ 3 hrs)?
+                <select id="wsCont" class="ws-input">
+                  <option value="1.25">Yes — Apply 125% Factor</option>
+                  <option value="1.0">No — 100% Non-Continuous</option>
+                </select>
+              </label>
+              <label>Ambient Temp Correction
+                <select id="wsAmb" class="ws-input">
+                  <option value="1.0">Up to 86°F (30°C) — 1.00</option>
+                  <option value="0.88">87–104°F (40°C) — 0.88</option>
+                  <option value="0.75">105–122°F (50°C) — 0.75</option>
+                </select>
+              </label>
+              <label>Circuit Type
+                <select id="wsType" class="ws-input">
+                  <option value="power">Power / Branch Circuit</option>
+                  <option value="control">Control Circuit (min 18–16 AWG)</option>
+                </select>
+              </label>
+            </div>
+            <div class="summary-card" style="margin-top:14px;padding:12px;border-radius:8px;border:1px solid var(--border);" id="wsResult"></div>
+            <p class="subtitle" style="margin-top:10px;">* Always verify final conductor sizing, voltage drop, and breaker coordination against UL 508A Table 28.1 and NFPA 79.</p>
+          </div>
+        </div>
+
+        <!-- UL 508A SCCR Estimator -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>3. UL 508A SCCR (Short-Circuit Current Rating) Weakest-Link Estimator</h3>
+              <p class="subtitle">List power circuit components per UL 508A Supplement SB to identify your overall panel SCCR and bottleneck component</p>
+            </div>
+            <button class="btn btn-sm btn-primary" id="btnAddSccrRow">+ Add Component</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table bom-table">
+              <thead>
+                <tr>
+                  <th>Power Circuit Component</th>
+                  <th style="width:160px;">Type</th>
+                  <th style="width:120px;" class="num">Rated SCCR (kA)</th>
+                  <th style="width:200px;">Feeder Protection</th>
+                  <th style="width:45px;"></th>
+                </tr>
+              </thead>
+              <tbody id="sccrTableBody"></tbody>
+            </table>
+          </div>
+          <div class="summary-card" style="margin-top:14px;padding:14px;border-radius:8px;border:1px solid var(--border);" id="sccrResult"></div>
+        </div>
+
+        <!-- 24VDC Power Budget & Panel Nameplate FLA Calculator -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>4. 24VDC Power Budget &amp; NEC Class 2 Checker</h3>
+                <p class="subtitle">Sizes 24VDC power supply with 25% headroom &amp; flags Class 2 (&le;100VA) vs. Non-Class 2</p>
+              </div>
+              <button class="btn btn-sm btn-primary" id="btnAddDcLoad">+ Add Load</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table bom-table compact-table">
+                <thead>
+                  <tr>
+                    <th>24VDC Device / Load</th>
+                    <th style="width:60px;" class="num">Qty</th>
+                    <th style="width:85px;" class="num">Amps Ea.</th>
+                    <th style="width:40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="dcBudgetBody"></tbody>
+              </table>
+            </div>
+            <div class="summary-card" style="margin-top:12px;padding:12px;border-radius:8px;border:1px solid var(--border);" id="dcBudgetResult"></div>
+          </div>
+
+          <div class="card">
+            <h3>5. UL 508A Nameplate FLA (Full Load Amps) Calculator</h3>
+            <p class="subtitle" style="margin-bottom:12px;">Computes Panel FLA per UL 508A (Largest Motor × 125% + Other Simultaneous Loads)</p>
+            <div class="form-grid">
+              <label>Largest Motor FLA (Amps)
+                <input type="number" id="flaMotor" value="0" min="0" step="0.1" class="fla-input" />
+              </label>
+              <label>Other Motors Combined (Amps)
+                <input type="number" id="flaOtherMotors" value="0" min="0" step="0.1" class="fla-input" />
+              </label>
+              <label>Power Supplies / Controls (Amps)
+                <input type="number" id="flaControls" value="4.5" min="0" step="0.1" class="fla-input" />
+              </label>
+              <label>Heaters / Fans / Aux Loads (Amps)
+                <input type="number" id="flaAux" value="2.0" min="0" step="0.1" class="fla-input" />
+              </label>
+            </div>
+            <div class="summary-card" style="margin-top:14px;padding:12px;border-radius:8px;border:1px solid var(--border);" id="flaResult"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UL 508A & COMPLIANCE VIEW -->
+      <section id="view-compliance" class="view">
+        <header class="page-header">
+          <div>
+            <h1>UL 508A &amp; Aerospace Readiness Hub</h1>
+            <p class="subtitle">Startup certification tracker, NFPA 79 wire colors, and NEMA ratings reference</p>
+          </div>
+          <div class="header-actions">
+            <a class="btn btn-secondary" href="capability-statement.html" target="_blank">📄 1-Page Capability Statement</a>
+            <a class="btn btn-primary" href="website/index.html" target="_blank">🌐 Open Starter Website</a>
+          </div>
+        </header>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>UL 508A Shop Certification Checklist</h2>
+              <strong id="ulCheckPct">0%</strong>
+            </div>
+            <div class="progress-bar" style="margin-bottom:14px;">
+              <div class="progress-fill" id="ulCheckBar" style="width:0%"></div>
+            </div>
+            <div id="ulChecklistContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Aerospace / High-Spec Vendor Readiness</h2>
+              <strong id="aeroCheckPct">0%</strong>
+            </div>
+            <div class="progress-bar" style="margin-bottom:14px;">
+              <div class="progress-fill progress-blue" id="aeroCheckBar" style="width:0%"></div>
+            </div>
+            <div id="aeroChecklistContainer"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live Standards &amp; Code Updates Feed</h2>
+              <p class="subtitle" id="codeUpdatesMeta">Loaded from code-updates.json (auto-updated by scheduled monitor)</p>
+            </div>
+            <div class="header-actions">
+              <span class="badge badge-blue" id="codeUpdatesDate">Updated 2026-12-23</span>
+              <button class="btn btn-sm btn-secondary" id="btnReloadCodeUpdates">🔄 Refresh Feed</button>
+            </div>
+          </div>
+          <div class="grid-2" id="codeUpdatesContainer">
+            <p class="subtitle">Loading standards feed...</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>NFPA 79 / UL 508A Wire Color Code Reference</h2>
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Color</th>
+                  <th>Circuit Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="swatch" style="background:#111827"></span> Black</td><td>Ungrounded AC power conductors (line voltage)</td></tr>
+                <tr><td><span class="swatch" style="background:#dc2626"></span> Red</td><td>Ungrounded AC control circuits (e.g., 120VAC control)</td></tr>
+                <tr><td><span class="swatch" style="background:#2563eb"></span> Blue</td><td>Ungrounded DC control circuits (e.g., +24VDC)</td></tr>
+                <tr><td><span class="swatch" style="background:#f8fafc;border:1px solid #94a3b8"></span> White (or Gray)</td><td>Grounded AC neutral conductor</td></tr>
+                <tr><td><span class="swatch" style="background:linear-gradient(90deg,#f8fafc 50%,#2563eb 50%);border:1px solid #94a3b8"></span> White w/ Blue Stripe</td><td>Grounded DC common (0VDC)</td></tr>
+                <tr><td><span class="swatch" style="background:#f59e0b"></span> Yellow (or Orange)</td><td>Externally powered / interlock circuits live when main disconnect is OFF</td></tr>
+                <tr><td><span class="swatch" style="background:linear-gradient(90deg,#16a34a 50%,#facc15 50%)"></span> Green / Yellow</td><td>Equipment grounding conductor (PE)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2>Common Enclosure NEMA Ratings</h2>
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>Rating</th>
+                  <th>Environment / Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>NEMA 1</strong></td><td>Indoor general purpose; basic contact protection only.</td></tr>
+                <tr><td><strong>NEMA 12</strong></td><td>Indoor industrial; dust, dirt, dripping non-corrosive liquids (standard factory floor).</td></tr>
+                <tr><td><strong>NEMA 4</strong></td><td>Indoor/outdoor; watertight, hose-directed water, windblown dust (painted steel).</td></tr>
+                <tr><td><strong>NEMA 4X</strong></td><td>Same as NEMA 4 + corrosion resistant (304/316 stainless steel or fiberglass — great for coastal/launch pads).</td></tr>
+                <tr><td><strong>NEMA 7</strong></td><td>Hazardous locations — Class I, Div 1 (flammable gases/vapors like methane/H2). Explosion-proof.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view">
+        <header class="page-header">
+          <div>
+            <h1>Shop Settings &amp; Rates</h1>
+            <p class="subtitle">Populates all printed Quotes, Job Travelers, FAT Reports, and Certificates of Conformance</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="btnSaveSettings">💾 Save Settings</button>
+          </div>
+        </header>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Company Identity</h3>
+            <div class="form-grid">
+              <label class="span-2">Company / Shop Name
+                <input type="text" id="setShopName" />
+              </label>
+              <label class="span-2">Street Address, City, State, ZIP
+                <input type="text" id="setAddress" />
+              </label>
+              <label>Phone
+                <input type="text" id="setPhone" />
+              </label>
+              <label>Email
+                <input type="email" id="setEmail" />
+              </label>
+              <label>Website
+                <input type="text" id="setWebsite" />
+              </label>
+              <label>UL 508A File # (Leave blank if pending)
+                <input type="text" id="setUlFile" placeholder="Pending UL 508A" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Default Shop Rates &amp; Markups</h3>
+            <div class="form-grid">
+              <label>CAD / Design Rate ($/hr)
+                <input type="number" id="setRateDesign" />
+              </label>
+              <label>PLC / HMI Rate ($/hr)
+                <input type="number" id="setRatePlc" />
+              </label>
+              <label>Enclosure Fab Rate ($/hr)
+                <input type="number" id="setRateFab" />
+              </label>
+              <label>Assembly &amp; Wiring Rate ($/hr)
+                <input type="number" id="setRateWire" />
+              </label>
+              <label>QA / FAT Testing Rate ($/hr)
+                <input type="number" id="setRateQa" />
+              </label>
+              <label>Default BOM Markup (%)
+                <input type="number" id="setDefaultMarkup" />
+              </label>
+              <label>Default Consumables (%)
+                <input type="number" id="setDefaultConsumables" />
+              </label>
+              <label>Quote Validity (Days)
+                <input type="number" id="setQuoteValidDays" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Default Quote Terms &amp; Conditions</h3>
+          <textarea id="setTerms" rows="5"></textarea>
+        </div>
+
+        <div class="card danger-zone">
+          <h3>Data Management</h3>
+          <p class="subtitle">All data is stored locally in your browser. Use Backup/Restore in the sidebar to save or transfer data to another computer.</p>
+          <div style="margin-top:12px;">
+            <button class="btn btn-danger" id="btnResetDemo">Reset to Starter Sample Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: Add/Edit Library Part -->
+  <div class="modal-backdrop no-print" id="partModal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="partModalTitle">Add Part to Library</h3>
+        <button class="btn-close" id="btnClosePartModal">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>Part Number
+          <input type="text" id="pmPartNum" placeholder="e.g. 2904600" />
+        </label>
+        <label>Manufacturer
+          <input type="text" id="pmMfr" placeholder="e.g. Phoenix Contact" />
+        </label>
+        <label>Category
+          <select id="pmCategory">
+            <option>Enclosure</option>
+            <option>PLC / Controller</option>
+            <option>Power Supply</option>
+            <option>Circuit Protection</option>
+            <option>Terminal Blocks</option>
+            <option>Relays / Contactors</option>
+            <option>HMI / Operator</option>
+            <option>Wire &amp; Duct</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>UL Status
+          <select id="pmUlStatus">
+            <option value="UL Listed">UL Listed</option>
+            <option value="UL Recognized">UL Recognized</option>
+            <option value="Non-UL">Non-UL</option>
+          </select>
+        </label>
+        <label class="span-2">Description
+          <input type="text" id="pmDesc" placeholder="e.g. QUINT4 24VDC 10A Power Supply" />
+        </label>
+        <label>Preferred Vendor
+          <input type="text" id="pmVendor" placeholder="e.g. DigiKey / AutomationDirect" />
+        </label>
+        <label>Unit Cost ($)
+          <input type="number" step="0.01" id="pmCost" placeholder="0.00" />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancelPartModal">Cancel</button>
+        <button class="btn btn-primary" id="btnSavePartModal">Save Part</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Pick Part from Library into Quote BOM -->
+  <div class="modal-backdrop no-print" id="pickerModal" style="display:none;">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Pick Component from Library</h3>
+        <button class="btn-close" id="btnClosePickerModal">✕</button>
+      </div>
+      <input type="text" id="pickerSearch" class="search-input" style="width:100%;margin-bottom:12px;" placeholder="Search parts..." />
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <table class="data-table compact-table">
+          <thead>
+            <tr>
+              <th>Part #</th>
+              <th>Mfr</th>
+              <th>Description</th>
+              <th>UL</th>
+              <th class="num">Cost</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="pickerTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE DOCUMENT CONTAINER -->
+  <div id="printArea" class="print-only"></div>
+
+  <div id="toast" class="toast no-print"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

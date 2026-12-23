@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 110" width="460" height="110" fill="none">
+  <defs>
+    <linearGradient id="cgGradLight" x1="10" y1="10" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(5,5) scale(0.8333)">
+    <rect x="4" y="4" width="112" height="112" rx="24" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <path d="M 86 30 A 38 38 0 1 0 86 90" stroke="url(#cgGradLight)" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="24" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>
+    <ellipse cx="60" cy="60" rx="44" ry="15" transform="rotate(-28 60 60)" stroke="#38BDF8" stroke-width="2.2" stroke-opacity="0.85"/>
+    <path d="M60 22 L65.5 54.5 L98 60 L65.5 65.5 L60 98 L54.5 65.5 L22 60 L54.5 54.5 Z" fill="#FFFFFF"/>
+    <circle cx="60" cy="60" r="5" fill="#2563EB"/>
+    <circle cx="96" cy="37" r="4" fill="#22D3EE"/>
+    <circle cx="86" cy="90" r="3.5" fill="#3B82F6"/>
+  </g>
+  <text x="122" y="54" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="#FFFFFF">CELESTIAL GROUP</text>
+  <rect x="122" y="64" width="42" height="3" rx="1.5" fill="url(#cgGradLight)"/>
+  <text x="172" y="70" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.6" fill="#94A3B8">LLC • INDUSTRIAL CONTROLS</text>
+</svg>

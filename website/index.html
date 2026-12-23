@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Group LLC — Industrial Control Panels &amp; Aerospace GSE</title>
+  <style>
+    :root {
+      --navy: #0b1120;
+      --navy-2: #111827;
+      --slate: #475569;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: #0f172a;
+      background: #fff;
+      line-height: 1.55;
+    }
+
+    /* Header / Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 66px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff !important; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline-light { border-color: rgba(255,255,255,0.28); color: #fff; background: transparent; }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.08); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, rgba(37,99,235,0.25), transparent 45%),
+                  linear-gradient(180deg, var(--navy) 0%, #172554 100%);
+      color: #fff;
+      padding: 86px 0 78px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 660px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .trust-strip {
+      background: #0f172a;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 18px 0;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .trust-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 600;
+    }
+    .trust-grid span { color: #e2e8f0; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-soft { background: var(--bg); }
+    .section-header { max-width: 680px; margin-bottom: 38px; }
+    .section-header h2 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-header p { color: var(--slate); font-size: 15.5px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .mobile-toggle {
+      display: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 7px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 24px 20px;
+      background: #0f172a;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 0;
+    }
+    @media (max-width: 900px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-toggle { display: grid; place-items: center; }
+      .hero { padding: 54px 0 48px; }
+      section { padding: 48px 0; }
+      .brand img { height: 32px !important; max-width: 210px; }
+      .hero-actions .btn { width: 100%; }
+      .trust-grid { flex-direction: column; gap: 8px; }
+      input, select, textarea { font-size: 16px; }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--slate); }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    /* RFQ Form */
+    .rfq-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .rfq-wrap { grid-template-columns: 1fr; } }
+
+    .rfq-form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .span-2 { grid-column: span 2; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .span-2 { grid-column: span 1; } }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    input, select, textarea {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    .rfq-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      display: none;
+    }
+    .rfq-result pre {
+      white-space: pre-wrap;
+      font-size: 12px;
+      background: #fff;
+      border: 1px solid #dcfce7;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 32px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="../assets/logo-full-light.svg" alt="Celestial Group LLC" style="height:40px;display:block;" />
+      </a>
+      <nav class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#process">Process</a>
+        <a href="#quality">Quality &amp; Standards</a>
+        <a href="#rfq" class="btn btn-primary">Request a Quote</a>
+      </nav>
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#capabilities" onclick="closeMobNav()">Capabilities</a>
+      <a href="#process" onclick="closeMobNav()">Process</a>
+      <a href="#quality" onclick="closeMobNav()">Quality &amp; Standards</a>
+      <a href="#rfq" class="btn btn-primary" onclick="closeMobNav()">Request a Quote →</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Aerospace GSE • Industrial Automation • Custom Enclosures</div>
+      <h1>Precision Industrial Control Panels Built for Demanding Environments</h1>
+      <p>
+        From rapid build-to-print aerospace test-stand panels to full-service PLC integration,
+        we deliver clean, documented, 100% factory-tested electrical control assemblies with full component traceability.
+      </p>
+      <div class="hero-actions">
+        <a href="#rfq" class="btn btn-primary">Submit an RFQ →</a>
+        <a href="#capabilities" class="btn btn-outline-light">Explore Capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div>✔ <span>Build-to-Print &amp; Full-Service</span></div>
+      <div>✔ <span>NEMA 12 / 4 / 4X Stainless</span></div>
+      <div>✔ <span>100% Point-to-Point FAT</span></div>
+      <div>✔ <span>Lot Traceability &amp; CoC Included</span></div>
+      <div>✔ <span>NFPA 79 / UL 508A Practices</span></div>
+    </div>
+  </div>
+
+  <section id="capabilities">
+    <div class="container">
+      <div class="section-header">
+        <h2>Core Capabilities</h2>
+        <p>Flexible engineering and panel fabrication built for fast-moving aerospace, test-ops, and manufacturing teams.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">📐</div>
+          <h3>Build-to-Print Control Panels</h3>
+          <p>Send us your schematics and BOM. We handle enclosure prep, precision DIN-rail assembly, NFPA 79 color-coded wiring, ferruled terminations, labeling, and full QA testing.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>Full-Service Design &amp; PLC Integration</h3>
+          <p>Need engineering support? We develop electrical schematics, BOMs, thermal/SCCR calculations, and PLC/HMI logic (Allen-Bradley, Siemens, Beckhoff, AutomationDirect).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚀</div>
+          <h3>Aerospace GSE &amp; Harsh Environments</h3>
+          <p>Corrosion-resistant NEMA 4X 304/316 stainless steel enclosures, cryo/valve test-stand control cabinets, FOD-free assembly, and ESD-controlled electronics handling.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>100% FAT, Traceability &amp; Documentation</h3>
+          <p>Every panel ships with a signed Factory Acceptance Test (FAT) report, Certificate of Conformance (CoC), manufacturer lot/serial traceability log, and redlined as-builts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section-soft">
+    <div class="container">
+      <div class="section-header">
+        <h2>How We Work</h2>
+        <p>A clear, predictable workflow from initial RFQ to tested delivery.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-num">Step 01</div>
+          <h3>Send RFQ / Specs</h3>
+          <p>Share your schematic, BOM, or functional requirements via our RFQ form below.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 02</div>
+          <h3>Fast Quote &amp; BOM Review</h3>
+          <p>We verify part lead times, UL component status, and send a clear fixed-price proposal.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 03</div>
+          <h3>Precision Build</h3>
+          <p>Clean cutouts, torque-striped power terminals, labeled ferrules, and FOD-free assembly.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 04</div>
+          <h3>100% FAT &amp; Ship</h3>
+          <p>Full continuity, power-up, and I/O checkout shipped with your FAT report &amp; CoC pack.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quality">
+    <div class="container">
+      <div class="rfq-wrap" id="rfq">
+        <div>
+          <h2 style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px;">Request a Quote (RFQ)</h2>
+          <p style="color:var(--slate);margin-bottom:20px;">
+            Tell us about your panel build or controls project. We respond quickly with lead times and pricing—whether you need a single prototype test-stand cabinet or recurring production panels.
+          </p>
+          <div class="card" style="background:var(--bg);">
+            <h3 style="margin-bottom:10px;">Direct Contact</h3>
+            <p style="margin-bottom:6px;"><strong>Email:</strong> quotes@celestialgroupllc.com</p>
+            <p style="margin-bottom:6px;"><strong>Phone:</strong> [(000) 555-0100]</p>
+            <p style="margin-bottom:6px;"><strong>Location:</strong> [City, State]</p>
+            <p style="margin-top:12px;font-size:13px;">Need our 1-page vendor Capability Statement for procurement onboarding? <a href="../capability-statement.html" style="color:var(--primary);font-weight:600;">View / Print Capability Statement →</a></p>
+          </div>
+        </div>
+
+        <form class="rfq-form" id="rfqForm">
+          <div class="form-grid">
+            <label>Your Name *
+              <input type="text" id="rfqName" required placeholder="Jane Doe" />
+            </label>
+            <label>Company / Organization *
+              <input type="text" id="rfqCompany" required placeholder="Acme Aerospace / Mfg" />
+            </label>
+            <label>Work Email *
+              <input type="email" id="rfqEmail" required placeholder="jane@company.com" />
+            </label>
+            <label>Phone
+              <input type="text" id="rfqPhone" placeholder="(555) 123-4567" />
+            </label>
+            <label>Project Scope *
+              <select id="rfqScope">
+                <option value="Build-to-Print">Build-to-Print (We have schematics/BOM)</option>
+                <option value="Full-Service">Full-Service (Design + PLC + Panel Build)</option>
+                <option value="Sub-Assembly / Harness">Sub-Assembly / Wire Harness</option>
+              </select>
+            </label>
+            <label>Enclosure Rating
+              <select id="rfqNema">
+                <option value="NEMA 12">NEMA 12 (Indoor Industrial)</option>
+                <option value="NEMA 4">NEMA 4 (Watertight Steel)</option>
+                <option value="NEMA 4X">NEMA 4X (304/316 Stainless / Outdoor)</option>
+                <option value="NEMA 7">NEMA 7 (Class I Div 1 Hazardous)</option>
+                <option value="Not Sure">Not Sure Yet</option>
+              </select>
+            </label>
+            <label>Estimated Quantity
+              <input type="number" id="rfqQty" value="1" min="1" />
+            </label>
+            <label>Target Delivery / Lead Time
+              <input type="text" id="rfqTimeline" placeholder="e.g. 4–6 weeks" />
+            </label>
+            <label class="span-2">Project Details, Voltage &amp; Special Requirements *
+              <textarea id="rfqDetails" rows="4" required placeholder="Describe panel function, voltage (e.g. 120VAC / 24VDC or 480VAC 3Ph), UL listing needs, or traceability requirements..."></textarea>
+            </label>
+          </div>
+          <div style="margin-top:16px;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Generate RFQ Submission</button>
+          </div>
+
+          <div class="rfq-result" id="rfqResult">
+            <strong style="color:#15803d;">✔ RFQ Ready to Send</strong>
+            <pre id="rfqSummaryText"></pre>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="rfqMailtoBtn" href="#" class="btn btn-primary">✉ Open in Email Client</a>
+              <button type="button" id="rfqCopyBtn" class="btn" style="background:#fff;border-color:#cbd5e1;">📋 Copy RFQ Summary</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="yr"></span> Celestial Group LLC — Custom Industrial Control Panel Manufacturing</div>
+      <div>Built to NFPA 79 &amp; UL 508A Standards • US-Based Manufacturing</div>
+    </div>
+  </footer>
+
+  <script>
+    // Update this single email address when deploying the site:
+    const SHOP_RFQ_EMAIL = 'quotes@celestialgroupllc.com';
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    });
+    function closeMobNav() {
+      document.getElementById('mobileNav').classList.remove('open');
+    }
+
+    document.getElementById('rfqForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('rfqName').value.trim();
+      const company = document.getElementById('rfqCompany').value.trim();
+      const email = document.getElementById('rfqEmail').value.trim();
+      const phone = document.getElementById('rfqPhone').value.trim();
+      const scope = document.getElementById('rfqScope').value;
+      const nema = document.getElementById('rfqNema').value;
+      const qty = document.getElementById('rfqQty').value;
+      const timeline = document.getElementById('rfqTimeline').value.trim() || 'TBD';
+      const details = document.getElementById('rfqDetails').value.trim();
+
+      const summary = [
+        `RFQ SUBMISSION — ${company}`,
+        `Contact: ${name} (${email}${phone ? ' | ' + phone : ''})`,
+        `Scope: ${scope}`,
+        `Enclosure: ${nema} | Qty: ${qty} | Target Timeline: ${timeline}`,
+        `----------------------------------------`,
+        details
+      ].join('\n');
+
+      document.getElementById('rfqSummaryText').textContent = summary;
+      const subject = encodeURIComponent(`RFQ: ${scope} Control Panel — ${company}`);
+      const body = encodeURIComponent(summary);
+      document.getElementById('rfqMailtoBtn').href = `mailto:${SHOP_RFQ_EMAIL}?subject=${subject}&body=${body}`;
+      document.getElementById('rfqResult').style.display = 'block';
+    });
+
+    document.getElementById('rfqCopyBtn').addEventListener('click', function() {
+      const txt = document.getElementById('rfqSummaryText').textContent;
+      navigator.clipboard?.writeText(txt);
+      this.textContent = '✔ Copied!';
+      setTimeout(() => (this.textContent = '📋 Copy RFQ Summary'), 2000);
+    });
+  </script>
+</body>
+</html>

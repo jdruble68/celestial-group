@@ -1,0 +1,75 @@
+{
+  "lastChecked": "2026-12-23",
+  "checkedBy": "PanelShop Standards Monitor (Test Run Verified)",
+  "cadence": "Monthly (1st of each month @ 8:00 AM America/New_York)",
+  "standards": [
+    {
+      "id": "ul508a",
+      "name": "UL 508A — Industrial Control Panels",
+      "edition": "3rd Edition (June 26, 2025 Revisions)",
+      "badge": "Active",
+      "highlights": [
+        {
+          "title": "Control Circuit Voltage Limits (§ 66.12)",
+          "summary": "Harmonized AC/DC control circuit limits explicitly at 120 VAC and 250 VDC to align with NFPA 79."
+        },
+        {
+          "title": "E-Stop Rule (§ 66.11.2)",
+          "summary": "No longer universally mandatory on all operator-control panels; now driven by the control scheme / risk assessment (ISO 13850)."
+        },
+        {
+          "title": "Expanded Class 2 Power Sources",
+          "summary": "Permits Class 2 outputs certified under UL 61010-2-201 (PLCs), UL 61800-5-1 (VFDs), and UL 60947-4-1 in addition to UL 1310."
+        },
+        {
+          "title": "Machinery Disconnects (§ 66.6) & SCCR",
+          "summary": "Clarified multi-panel disconnect handles, updated Table SB4.1 (601V–1000V), and continued component migration from UL 508 to UL 60947-4-1."
+        }
+      ]
+    },
+    {
+      "id": "nfpa79",
+      "name": "NFPA 79 — Electrical Standard for Industrial Machinery",
+      "edition": "2024 Active Edition & 2027 Second Draft",
+      "badge": "Active + 2027 Draft",
+      "highlights": [
+        {
+          "title": "OT Cybersecurity (§ 4.10 — 2024)",
+          "summary": "Network-connected machines/panels should have a documented cybersecurity risk assessment (ANSI/ISA 62443 / NIST / UL 2900-2-3) and documented user security controls."
+        },
+        {
+          "title": "Disconnect Labeling (2024)",
+          "summary": "Enhanced supply disconnect marking expectations (e.g., 'Machine Supply Circuit') for safe lockout/tagout (LOTO)."
+        },
+        {
+          "title": "SPDs & Control Circuit Protection (Ch. 7)",
+          "summary": "Surge Protective Devices (SPDs) required for safety interlock circuits; clarified control circuit overcurrent protection and orange/blue stripe rules for excepted DC circuits."
+        },
+        {
+          "title": "2027 Edition Preview (Second Draft)",
+          "summary": "Expanding formal scope up to 1000 VAC / 1500 VDC, Cu/Al supply conductor provisions, and expanded Robotics & AMR Annex."
+        }
+      ]
+    },
+    {
+      "id": "nec409",
+      "name": "NEC Article 409 — Industrial Control Panels",
+      "edition": "Active Enforcement (≤ 1000V Harmonized)",
+      "badge": "Field / AHJ",
+      "highlights": [
+        {
+          "title": "Mandatory SCCR Nameplate (§ 409.110)",
+          "summary": "Every industrial control panel must have a permanent nameplate displaying its SCCR; AHJs verify marked SCCR ≥ available fault current at supply."
+        },
+        {
+          "title": "Available Fault Current Documentation",
+          "summary": "Field installations require documenting available fault current and calculation date alongside the panel."
+        },
+        {
+          "title": "Surge Protection Alignment (Article 242)",
+          "summary": "Continued focus on SPD integration for industrial control panels and machinery safety interlock circuits."
+        }
+      ]
+    }
+  ]
+}

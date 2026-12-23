@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="cgGrad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <!-- Background badge -->
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#0B1120"/>
+  <!-- Outer precision orbital ring (open C-arc for Celestial) -->
+  <path d="M 86 30 A 38 38 0 1 0 86 90" stroke="url(#cgGrad)" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Subtle inner technical ring -->
+  <circle cx="60" cy="60" r="24" stroke="#1E293B" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Sweeping orbital trajectory -->
+  <ellipse cx="60" cy="60" rx="44" ry="15" transform="rotate(-28 60 60)" stroke="#38BDF8" stroke-width="2.2" stroke-opacity="0.75"/>
+  <!-- Precision 4-point celestial star / circuit cross -->
+  <path d="M60 22 L65.5 54.5 L98 60 L65.5 65.5 L60 98 L54.5 65.5 L22 60 L54.5 54.5 Z" fill="#FFFFFF"/>
+  <!-- Core electrical node -->
+  <circle cx="60" cy="60" r="5" fill="#2563EB"/>
+  <!-- Terminal circuit nodes at cardinal tips -->
+  <circle cx="96" cy="37" r="4" fill="#06B6D4"/>
+  <circle cx="86" cy="90" r="3.5" fill="#2563EB"/>
+</svg>

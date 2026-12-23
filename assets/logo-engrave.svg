@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 110" width="460" height="110" fill="none">
+  <g transform="translate(5,5) scale(0.8333)">
+    <rect x="4" y="4" width="112" height="112" rx="24" stroke="#000000" stroke-width="5"/>
+    <path d="M 86 30 A 38 38 0 1 0 86 90" stroke="#000000" stroke-width="5.5" stroke-linecap="round"/>
+    <ellipse cx="60" cy="60" rx="44" ry="15" transform="rotate(-28 60 60)" stroke="#000000" stroke-width="2.5"/>
+    <path d="M60 22 L65.5 54.5 L98 60 L65.5 65.5 L60 98 L54.5 65.5 L22 60 L54.5 54.5 Z" fill="#000000"/>
+    <circle cx="60" cy="60" r="5" fill="#FFFFFF"/>
+    <circle cx="96" cy="37" r="4" fill="#000000"/>
+    <circle cx="86" cy="90" r="3.5" fill="#000000"/>
+  </g>
+  <text x="122" y="54" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="#000000">CELESTIAL GROUP</text>
+  <rect x="122" y="64" width="42" height="3" rx="1.5" fill="#000000"/>
+  <text x="172" y="70" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.6" fill="#000000">LLC • INDUSTRIAL CONTROLS</text>
+</svg>
