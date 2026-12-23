@@ -1,9 +1,10 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 8090;
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname);
 const SHOP_USER = process.env.SHOP_USER || '';
 const SHOP_PASS = process.env.SHOP_PASS || '';
 const AUTH_ENABLED = Boolean(SHOP_USER && SHOP_PASS);
@@ -22,15 +23,34 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
-// Public paths accessible without login even when SHOP_USER / SHOP_PASS are set
-function isPublicPath(urlPath) {
-  return (
-    urlPath === '/health' ||
-    urlPath === '/website' ||
-    urlPath.startsWith('/website/') ||
-    urlPath === '/capability-statement.html' ||
-    urlPath.startsWith('/assets/')
-  );
+// Explicit allowlists — prevents serving server.js, .git/*, package.json, etc.
+const PUBLIC_FILES = new Set([
+  '/website/index.html',
+  '/capability-statement.html'
+]);
+
+const SHOP_FILES = new Set([
+  '/index.html',
+  '/styles.css',
+  '/data.js',
+  '/app.js',
+  '/code-updates.json'
+]);
+
+function isAllowedPublicAsset(normPath) {
+  if (!normPath.startsWith('/assets/')) return false;
+  const rel = normPath.slice('/assets/'.length);
+  // Single-segment filename only, no subdirectories or dotfiles
+  if (!rel || rel.includes('/') || rel.startsWith('.')) return false;
+  const ext = path.extname(rel).toLowerCase();
+  return ['.svg', '.png', '.jpg', '.ico'].includes(ext);
+}
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 function checkBasicAuth(req) {
@@ -41,54 +61,69 @@ function checkBasicAuth(req) {
   if (idx === -1) return false;
   const user = decoded.slice(0, idx);
   const pass = decoded.slice(idx + 1);
-  return user === SHOP_USER && pass === SHOP_PASS;
+  return safeEqual(user, SHOP_USER) && safeEqual(pass, SHOP_PASS);
 }
 
 const server = http.createServer((req, res) => {
-  let urlPath = '/';
+  let rawPath = '/';
   try {
-    urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    rawPath = decodeURIComponent((req.url || '/').split('?')[0]);
   } catch {
-    res.writeHead(400);
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
     return res.end('Bad Request');
   }
 
+  // Block null bytes, backslashes, and path traversal segments immediately
+  if (rawPath.includes('\0') || rawPath.includes('\\') || rawPath.split('/').includes('..')) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    return res.end('Forbidden');
+  }
+
+  let normPath = path.posix.normalize(rawPath);
+  if (!normPath.startsWith('/')) normPath = '/' + normPath;
+
   // Railway healthcheck endpoint
-  if (urlPath === '/health') {
+  if (normPath === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ ok: true, service: 'celestial-group-panelshop-os' }));
   }
 
   // Redirect "/" to public website when deployed on Railway (or PUBLIC_HOME=true)
-  if (PUBLIC_HOME && urlPath === '/') {
+  if (PUBLIC_HOME && normPath === '/') {
     res.writeHead(302, { Location: '/website/' });
     return res.end();
   }
 
-  // Support "/shop" alias for PanelShop OS
-  if (urlPath === '/shop' || urlPath === '/shop/') {
-    urlPath = '/index.html';
-  }
-  if (urlPath === '/website') {
+  // Clean route aliases
+  if (normPath === '/shop' || normPath === '/shop/') {
+    normPath = '/index.html';
+  } else if (normPath === '/website') {
     res.writeHead(302, { Location: '/website/' });
     return res.end();
+  } else if (normPath.endsWith('/')) {
+    normPath += 'index.html';
   }
 
-  // Protect PanelShop OS routes when SHOP_USER & SHOP_PASS are configured
-  if (AUTH_ENABLED && !isPublicPath(urlPath)) {
-    if (!checkBasicAuth(req)) {
-      res.writeHead(401, {
-        'WWW-Authenticate': 'Basic realm="Celestial Group LLC — PanelShop OS"',
-        'Content-Type': 'text/plain'
-      });
-      return res.end('Authentication required.');
-    }
+  const isPublic = PUBLIC_FILES.has(normPath) || isAllowedPublicAsset(normPath);
+  const isShop = SHOP_FILES.has(normPath);
+
+  // Reject anything not on the explicit public or shop allowlist (blocks .git, server.js, etc.)
+  if (!isPublic && !isShop) {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    return res.end('Not found');
   }
 
-  if (urlPath.endsWith('/')) urlPath += 'index.html';
+  // Enforce Basic Auth on all shop routes when SHOP_USER & SHOP_PASS are set
+  if (AUTH_ENABLED && isShop && !checkBasicAuth(req)) {
+    res.writeHead(401, {
+      'WWW-Authenticate': 'Basic realm="Celestial Group LLC - PanelShop OS"',
+      'Content-Type': 'text/plain'
+    });
+    return res.end('Authentication required.');
+  }
 
-  const filePath = path.normalize(path.join(ROOT, urlPath));
-  if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  const filePath = path.resolve(ROOT, normPath.slice(1));
+  if (!filePath.startsWith(ROOT + path.sep) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     return res.end('Not found');
   }
@@ -99,8 +134,8 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Celestial Group LLC — PanelShop OS running on http://localhost:${PORT}`);
+  console.log(`Celestial Group LLC - PanelShop OS running on http://localhost:${PORT}`);
   console.log(`  Public Website:        /website/ ${PUBLIC_HOME ? '(also default "/")' : ''}`);
   console.log(`  Capability Statement:  /capability-statement.html`);
-  console.log(`  PanelShop OS App:      /shop ${AUTH_ENABLED ? '(Basic Auth ENABLED)' : '(Open — local mode)'}`);
+  console.log(`  PanelShop OS App:      /shop ${AUTH_ENABLED ? '(Basic Auth ENABLED)' : '(Open - local mode)'}`);
 });
